@@ -38,7 +38,7 @@ export default function LoginPage() {
 
           {/* Sign in button */}
           <button
-            onClick={() => signIn()}
+            onClick={() => signIn({ organizationId: import.meta.env.VITE_WORKOS_DEFAULT_ORG_ID || undefined })}
             disabled={isLoading}
             className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold py-3 px-4 rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
           >

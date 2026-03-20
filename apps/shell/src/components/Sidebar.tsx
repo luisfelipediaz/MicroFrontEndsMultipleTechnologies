@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom'
 import { useAuth } from '@workos-inc/authkit-react'
+import { OrganizationSwitcher } from '@workos-inc/widgets'
 
 interface Props {
   isOpen: boolean
@@ -43,11 +44,10 @@ const navItems = [
 ]
 
 export function Sidebar({ isOpen, onClose }: Props) {
-  const { user, signOut } = useAuth()
+  const { user, signOut, getAccessToken, switchToOrganization } = useAuth()
 
   const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.email || 'User'
   const initials = [user?.firstName?.[0], user?.lastName?.[0]].filter(Boolean).join('').toUpperCase() || user?.email?.[0]?.toUpperCase() || '?'
-
   return (
     <>
       {isOpen && (
@@ -112,7 +112,7 @@ export function Sidebar({ isOpen, onClose }: Props) {
         </div>
 
         <div className="p-4 mt-auto">
-          <div className="bg-slate-900 rounded-[20px] p-4">
+          <div className="bg-slate-900 rounded-[20px] p-4 space-y-3">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-400 to-violet-600 flex items-center justify-center shrink-0">
                 <span className="text-white text-xs font-black">{initials}</span>
@@ -131,6 +131,9 @@ export function Sidebar({ isOpen, onClose }: Props) {
                 </svg>
               </button>
             </div>
+            {user && (
+              <OrganizationSwitcher authToken={getAccessToken} switchToOrganization={switchToOrganization} />
+            )}
           </div>
         </div>
       </aside>
