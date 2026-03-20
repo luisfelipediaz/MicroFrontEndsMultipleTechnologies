@@ -1,0 +1,1 @@
+{"root":["./src/app.vue","./src/main.ts","./src/mount.ts","./src/components/taskboard.vue","./src/components/taskcard.vue","./src/components/taskcolumn.vue","./env.d.ts"],"version":"5.9.3"}

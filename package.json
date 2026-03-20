@@ -1,0 +1,19 @@
+{
+  "name": "taskflow-multi-tech",
+  "private": true,
+  "version": "0.0.1",
+  "description": "TaskFlow - Microfrontends POC with React + Vue + Angular + Vite + Module Federation",
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "build": "pnpm -r build",
+    "preview": "pnpm --parallel -r preview",
+    "clean": "pnpm -r exec rm -rf dist node_modules/.cache"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}

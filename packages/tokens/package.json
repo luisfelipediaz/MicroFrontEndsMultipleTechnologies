@@ -1,0 +1,9 @@
+{
+  "name": "@taskflow/tokens",
+  "version": "0.0.1",
+  "private": true,
+  "description": "CSS design tokens for TaskFlow microfrontends",
+  "exports": {
+    "./tokens.css": "./tokens.css"
+  }
+}
